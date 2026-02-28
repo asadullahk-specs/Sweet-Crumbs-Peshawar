@@ -208,9 +208,9 @@ function openSame(page) {
     window.location.href = page;
 }
 
-function openBlank(page) {
-    window.open(page, "_blank");
-}
+// function openBlank(page) {
+//     window.open(page, "_blank");
+// }
 
 // ================= NAVBAR GLOBAL FIX =================
 document.querySelectorAll("nav a").forEach(link => {
@@ -235,7 +235,7 @@ document.querySelectorAll("nav a").forEach(link => {
 
         // OTHER PAGES (blank tab)
         else if (text.includes("contact")) {
-            openBlank("indexC.html");
+            openSame("indexC.html");
         }
     });
 });
@@ -243,7 +243,7 @@ document.querySelectorAll("nav a").forEach(link => {
 // ================= NAVBAR BUTTONS =================
 document.querySelectorAll(".navBtn button, .mobileBtn").forEach(btn => {
     btn.addEventListener("click", () => {
-        openBlank("indexM.html");
+        openSame("indexM.html");
     });
 });
 
@@ -253,12 +253,12 @@ let heroBtns = document.querySelectorAll("#hero button");
 if (heroBtns.length >= 2) {
     // Order Now → Contact (blank)
     heroBtns[0].addEventListener("click", () => {
-        openBlank("indexC.html");
+        openSame("indexC.html");
     });
 
     // View Menu → Menu (blank)
     heroBtns[1].addEventListener("click", () => {
-        openBlank("indexM.html");
+        openSame("indexM.html");
     });
 }
 
@@ -266,7 +266,7 @@ if (heroBtns.length >= 2) {
 let viewAllBtn = document.querySelector("#product .pdRight button");
 if (viewAllBtn) {
     viewAllBtn.addEventListener("click", () => {
-        openBlank("indexM.html");
+        openSame("indexM.html");
     });
 }
 
@@ -288,7 +288,7 @@ if (readBtn) {
 // ================= ABOUT & HOW WORK =================
 document.querySelectorAll(".contactBtn").forEach(btn => {
     btn.addEventListener("click", () => {
-        openBlank("indexC.html");
+        openSame("indexC.html");
     });
 });
 
@@ -296,7 +296,7 @@ document.querySelectorAll(".contactBtn").forEach(btn => {
 document.querySelectorAll(".sbCard a").forEach(link => {
     link.addEventListener("click", (e) => {
         e.preventDefault();
-        openBlank("indexC.html");
+        openSame("indexC.html");
     });
 });
 
@@ -304,7 +304,7 @@ document.querySelectorAll(".sbCard a").forEach(link => {
 let learnMoreBtn = document.querySelector("#features button");
 if (learnMoreBtn) {
     learnMoreBtn.addEventListener("click", () => {
-        openBlank("indexC.html");
+        openSame("indexC.html");
     });
 }
 
@@ -312,7 +312,7 @@ if (learnMoreBtn) {
 let galleryBtn = document.querySelector("#gallery button");
 if (galleryBtn) {
     galleryBtn.addEventListener("click", () => {
-        openBlank("indexM.html");
+        openSame("indexM.html");
     });
 }
 
@@ -397,12 +397,12 @@ function renderMenuProducts() {
 
     itemsToShow.forEach((item, index) => {
         menuProductContainer.innerHTML += `
-            <div class="mItem">
+            <div class="mItem" data-id="${index + 1}">
                 <div class="miTop">
                     <img src="${item.img}" alt="${item.name}">
                     <p>${item.discount}</p>
                 </div>
-                <div class="miBottom" data-id="${index + 1}">
+                <div class="miBottom">
                     <h2>${item.name}</h2>
                     <h3>${item.rating}</h3>
                     <div class="mibTexts">
@@ -419,10 +419,10 @@ function renderMenuProducts() {
         : "View All Products";
 
     // Click event after rendering
-    document.querySelectorAll(".miBottom").forEach(item => {
+    document.querySelectorAll(".mItem").forEach(item => {
         item.addEventListener("click", () => {
             const productId = item.getAttribute("data-id");
-            window.open(`indexMP.html?id=${productId}`, "_blank");
+            window.open(`indexMP.html?id=${productId}`);
         });
     });
 }
