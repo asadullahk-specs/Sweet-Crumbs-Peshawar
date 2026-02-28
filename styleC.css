@@ -1,0 +1,434 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 5px;
+}
+
+body {
+    background-color: var(--Bg-Main);
+    color: var(--Text-Dark);
+    scroll-behavior: smooth;
+}
+
+#navbar {
+    padding: 10px;
+    Line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+body h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    line-height: 1;
+}
+
+body p {
+    color: var(--Text-Medium);
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6 {
+    color: var(--Text-Dark);
+}
+
+body h2,
+body h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1;
+}
+
+body p,
+body h4,
+body h5,
+body h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+body button {
+    border: 1px solid var(--Text-Dark);
+    background: transparent;
+    color: var(--Text-Dark);
+    border-radius: 6px;
+    padding: 10px 28px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+body button:hover {
+    background: var(--Primary);
+}
+
+body a {
+    text-decoration: none;
+    color: var(--Text-Dark);
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+}
+
+body a:hover {
+    color: var(--Primary);
+}
+
+:root {
+
+    /* BRAND COLORS */
+    --Primary: #6F3E24;
+    /* Deep Bakery Brown */
+    --Secondary: #D97A86;
+    /* Dusty Rose */
+    --Accent: #A8C3A0;
+    /* Mint Accent */
+
+    /* BACKGROUNDS */
+    --Bg-Main: #FFF8F2;
+    /* Main page */
+    --Bg-Soft: #FDEDEA;
+    /* Product section */
+    --Bg-White: #FFFFFF;
+
+    /* TEXT */
+    --Text-Dark: #2E1C12;
+    --Text-Medium: #6D5C50;
+    --Text-Light: #8C7B70;
+    --Text-White: #FFFFFF;
+
+    /* BORDERS */
+    --Border-Light: #EADFD6;
+    --Border-Soft: #e0d2c7;
+
+    /* SHADOW */
+    --Shadow-Soft: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Nav... */
+
+#navbar {
+    display: flex;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--Bg-White);
+    border-bottom: 1px solid var(--Border-Light);
+}
+
+.logo {
+    width: 170px;
+    height: 100px;
+    overflow: hidden;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 0 -70px;
+}
+
+.navLinks {
+    display: flex;
+    gap: 30px;
+}
+
+.navLinks a {
+    color: var(--Text-Dark);
+    font-size: 17px;
+}
+
+.navLinks a:hover {
+    text-decoration: underline;
+    color: var(--Primary);
+}
+
+.mobileBtn {
+    display: none;
+}
+
+.navBtn button {
+    background: transparent;
+    border: 1px solid var(--Primary);
+    color: var(--Primary);
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+.navBtn button:hover {
+    background-color: var(--Primary);
+    color: var(--Text-White);
+}
+
+.burgerIcon {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--Text-Dark);
+}
+
+.burgerIcon:hover {
+    color: var(--Primary);
+}
+
+@media(max-width: 1024px) {
+    .navBtn {
+        display: none;
+    }
+
+    .navLinks {
+        background-color: var(--Bg-White);
+        border-bottom: 1px solid var(--Border-Light);
+        border-radius: 10px;
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 135px;
+        padding: 20px;
+        right: 0;
+        gap: 5px;
+    }
+
+    .navLinks.active {
+        display: flex;
+    }
+
+    .mobileBtn {
+        display: block;
+        background: transparent;
+        color: var(--Primary);
+        border: 1px solid var(--Primary);
+        font-size: 15px;
+        cursor: pointer;
+        width: 150px;
+    }
+
+    .mobileBtn:hover {
+        background-color: var(--Primary);
+        color: var(--Text-White);
+    }
+
+    .burgerIcon {
+        display: block;
+    }
+}
+
+#contact {
+    padding: 40px 0;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+#contact h4 {
+    color: var(--Primary);
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.cItems {
+    margin-top: 30px;
+    padding: 0 35px;
+    display: grid;
+    gap: 60px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.ciLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ciLeft h2 {
+    color: var(--Primary);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 45px;
+    line-height: 1.2;
+}
+
+.ciLeft p {
+    color: var(--Text-Medium);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.cilCards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 15px;
+    width: fit-content;
+}
+
+.cilcCard {
+    border-radius: 20px;
+    padding: 15px;
+    display: flex;
+    width: fit-content;
+    min-width: 250px;
+    flex-direction: column;
+}
+
+.cilcCard h3 {
+    color: var(--Primary);
+    font-family: 'Poppins', serif;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.cilcCard p {
+    border-bottom: 1px solid var(--Border-Soft);
+    color: var(--Text-Medium);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.ciRight {
+    background-color: var(--Bg-White);
+    display: flex;
+    padding: 40px;
+    border-radius: 30px;
+    flex-direction: column;
+}
+
+.ciRight h2 {
+    color: var(--Primary);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 45px;
+    line-height: 1.2;
+}
+
+.cirForm {
+    display: block;
+}
+
+.cirForm form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.cirForm input,
+.cirForm textarea {
+    background-color: #F3F1EE;
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+.cirForm input::placeholder,
+.cirForm textarea::placeholder {
+    color: #999;
+    font-size: 15px;
+}
+
+.cirForm textarea {
+    grid-column: span 2;
+    height: 130px;
+    resize: none;
+}
+
+.cirForm::placeholder {
+    font-family: "Poppins", sans-serif;
+    font-size: 19px;
+}
+
+.ciRight button {
+    width: fit-content;
+    background: transparent;
+    border: 1px solid var(--Primary);
+    color: var(--Primary);
+    font-size: 17px;
+}
+
+.ciRight button:hover {
+    background-color: var(--Primary);
+    color: var(--Text-White);
+}
+
+@media(max-width: 1250px) {
+    .cItems {
+        padding: 0 25px;
+        gap: 40px;
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media(max-width: 1024px) {
+    .ciLeft h2 {
+        font-size: 35px;
+    }
+
+    .cilCards {
+        width: unset;
+    }
+
+    .cilcCard {
+        width: unset;
+        min-width: unset;
+    }
+
+    .cirForm {
+        display: block;
+    }
+}
+
+@media(max-width: 768px) {
+    .cilCards {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .ciLeft h2 {
+        font-size: 30px;
+    }
+
+    .ciRight {
+        padding: 25px;
+    }
+
+    .ciRight h2 {
+        font-size: 35px;
+    }
+
+    .cirForm form {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 480px) {
+    .cItems {
+        padding: 0;
+    }
+
+    .ciLeft h2 {
+        font-size: 25px;
+    }
+
+    .ciRight {
+        padding: 15px;
+    }
+
+    .ciRight h2 {
+        font-size: 25px;
+    }
+}
